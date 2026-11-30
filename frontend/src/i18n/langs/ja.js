@@ -731,6 +731,12 @@ export const PHRASES = {
   "a suspicious PowerShell script": "不審な PowerShell スクリプト",
   "none yet": "まだありません",
   "Applications that crash.": "クラッシュしたアプリケーション。",
+  "Timeline": "タイムライン",
+  "Everything that happened in this incident, oldest first: the events behind its alerts, the alerts, and what analysts did.": "このインシデントで起きたすべてのこと (古い順): アラートの根拠となるイベント、アラート、アナリストの操作。",
+  "Alert raised": "アラート発生",
+  "Analyst": "アナリスト",
+  "Evidence for": "証拠となるアラート:",
+  "Nothing has happened in this incident yet.": "このインシデントではまだ何も起きていません。",
 };
 
 export const TEMPLATES = [
@@ -825,4 +831,5 @@ export const TEMPLATES = [
   "{T1}。シーケンス: {S2}、{3} 分以内 ({4} 件のイベント)。",
   "{1} 件をインポート、{2} 件をスキップ、重複 {3} 件、新しいアラート {4} 件",
   "{1} 件のイベントを読み取り · 最新のイベント: {T2}",
+  "{2} 件中、最新の {1} 件のイベントを表示しています。",
 ];

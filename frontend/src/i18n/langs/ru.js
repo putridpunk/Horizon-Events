@@ -731,6 +731,12 @@ export const PHRASES = {
   "a suspicious PowerShell script": "подозрительный сценарий PowerShell",
   "none yet": "пока нет",
   "Applications that crash.": "Приложения, которые аварийно завершаются.",
+  "Timeline": "Хронология",
+  "Everything that happened in this incident, oldest first: the events behind its alerts, the alerts, and what analysts did.": "Всё, что произошло в этом инциденте, от старых событий к новым: события за его оповещениями, сами оповещения и действия аналитиков.",
+  "Alert raised": "Создано оповещение",
+  "Analyst": "Аналитик",
+  "Evidence for": "Подтверждение для",
+  "Nothing has happened in this incident yet.": "В этом инциденте пока ничего не произошло.",
 };
 
 export const TEMPLATES = [
@@ -825,4 +831,5 @@ export const TEMPLATES = [
   "{T1}. Последовательность: {S2}, за {3} мин. ({4} событий).",
   "Импортировано: {1}, пропущено: {2}, дубликатов: {3}, новых оповещений: {4}",
   "Прочитано событий: {1} · последнее событие: {T2}",
+  "Показаны {1} последних событий из {2}.",
 ];

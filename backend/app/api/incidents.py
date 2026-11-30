@@ -86,6 +86,54 @@ def list_incidents(status: str | None = None, severity: str | None = None,
     return {"items": [_summary(repo, r) for r in rows], "total": total}
 
 
+TIMELINE_EVENT_LIMIT = 500
+_KIND_ORDER = {"event": 0, "alert": 1, "history": 2}  # at the same moment: what happened, then what was raised, then what was done
+
+
+def _timeline(session: Session, repo: IncidentRepository, row: IncidentRow) -> dict:
+    """Everything that happened in an incident in time order: the events behind its alerts, the alerts themselves
+    (placed at the last event that raised them) and what analysts did. An event behind several alerts appears once."""
+    alert_repo = AlertRepository(session)
+    alerts = repo.alerts_of(row.id)
+    events: dict[int, dict] = {}
+    for a in alerts:
+        for e in alert_repo.linked_events(a.id):
+            entry = events.setdefault(e.id, {
+                "kind": "event", "at": e.timestamp, "id": e.id, "event_type": e.event_type, "severity": e.severity,
+                "message": e.message, "source_ip": e.source_ip, "username": e.username, "host": e.host,
+                "source": e.source, "alerts": []})
+            entry["alerts"].append(a.alert_code)
+    ordered = sorted(events.values(), key=lambda x: (x["at"], x["id"]))
+    truncated = len(ordered) > TIMELINE_EVENT_LIMIT
+    if truncated:  # keep the newest: that is where an analyst looks first
+        ordered = ordered[-TIMELINE_EVENT_LIMIT:]
+    entries = list(ordered)
+    for a in alerts:
+        entries.append({"kind": "alert", "at": a.last_seen, "id": a.id, "alert_id": a.alert_code, "rule_id": a.rule_id,
+                        "rule_name": a.rule_name, "severity": a.severity, "description": a.description,
+                        "source_ip": a.source_ip, "username": a.username, "occurrences": a.occurrences,
+                        "detected_at": a.created_at})
+    for h in repo.history(row.id):
+        entries.append({"kind": "history", "at": h.at, "id": h.id, "action": h.action, "detail": h.detail,
+                        "from_status": h.from_status, "to_status": h.to_status})
+    entries.sort(key=lambda x: (x["at"], _KIND_ORDER[x["kind"]], x["id"]))
+    for x in entries:
+        x["at"] = x["at"].isoformat()
+        if "detected_at" in x:
+            x["detected_at"] = x["detected_at"].isoformat()
+    return {"incident_id": row.code, "entries": entries, "event_count": len(events), "shown_events": len(ordered),
+            "truncated": truncated}
+
+
+@router.get("/{incident_id}/timeline")
+def get_timeline(incident_id: int, session: Session = Depends(get_session)):
+    repo = IncidentRepository(session)
+    row = repo.get(incident_id)
+    if row is None:
+        raise HTTPException(404, "Incident not found")
+    return _timeline(session, repo, row)
+
+
 @router.get("/{incident_id}")
 def get_incident(incident_id: int, session: Session = Depends(get_session)):
     repo = IncidentRepository(session)

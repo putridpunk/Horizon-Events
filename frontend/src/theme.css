@@ -279,3 +279,26 @@ pre.raw { background: var(--surface-2); border: 1px solid var(--border); border-
 .widget-list { list-style: none; padding: 0; margin: 0 0 12px; display: grid; gap: 6px; }
 .widget-list li { display: flex; gap: 8px; align-items: center; }
 .widget-list li label { flex: 1; }
+
+/* The wave when the theme changes (see setThemeWithWave): the browser's cross-fade is switched off and the new
+   theme is revealed by a growing circle instead. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+::view-transition-old(root) { z-index: 1; }
+::view-transition-new(root) { z-index: 2; }
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
+}
+
+/* The incident timeline: time on one side, what happened on the other; alerts stand out from the events behind them. */
+.incident-timeline h3 { margin: 14px 0 4px; font-size: 13px; color: var(--muted); }
+.incident-timeline .timeline { padding-inline-start: 0; border-inline-start: 0; }
+.incident-timeline .tl-row { display: grid; grid-template-columns: 76px 1fr; gap: 10px; margin-bottom: 10px; }
+.incident-timeline .tl-time { font-size: 12px; padding-top: 2px; }
+.incident-timeline li { list-style: none; margin: 0; padding: 6px 10px; border-inline-start: 3px solid var(--border); background: var(--surface-2); border-radius: var(--r-control); }
+.incident-timeline li::before { content: none; }
+.incident-timeline li.tl-alert { border-inline-start-color: var(--critical); background: var(--critical-bg); }
+.incident-timeline li.tl-history { border-inline-start-color: var(--accent); }

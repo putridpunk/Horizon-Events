@@ -731,6 +731,12 @@ export const PHRASES = {
   "a suspicious PowerShell script": "نص PowerShell مشبوه",
   "none yet": "لا يوجد بعد",
   "Applications that crash.": "التطبيقات التي تتعطل.",
+  "Timeline": "الخط الزمني",
+  "Everything that happened in this incident, oldest first: the events behind its alerts, the alerts, and what analysts did.": "كل ما حدث في هذه الحادثة من الأقدم إلى الأحدث: الأحداث وراء تنبيهاتها والتنبيهات وما فعله المحللون.",
+  "Alert raised": "تم إنشاء تنبيه",
+  "Analyst": "المحلل",
+  "Evidence for": "دليل على",
+  "Nothing has happened in this incident yet.": "لم يحدث شيء في هذه الحادثة بعد.",
 };
 
 export const TEMPLATES = [
@@ -825,4 +831,5 @@ export const TEMPLATES = [
   "{T1}. التسلسل: {S2}، خلال {3} دقيقة ({4} أحداث).",
   "تم استيراد {1}، وتخطي {2}، وتكرار {3}، وتنبيهات جديدة {4}",
   "تمت قراءة {1} حدثًا · آخر حدث: {T2}",
+  "عرض أحدث {1} من أصل {2} حدثًا.",
 ];

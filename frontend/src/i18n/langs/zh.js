@@ -731,6 +731,12 @@ export const PHRASES = {
   "a suspicious PowerShell script": "一个可疑的 PowerShell 脚本",
   "none yet": "暂无",
   "Applications that crash.": "崩溃的应用程序。",
+  "Timeline": "时间线",
+  "Everything that happened in this incident, oldest first: the events behind its alerts, the alerts, and what analysts did.": "此事件中发生的一切，按时间从早到晚：警报背后的事件、警报本身以及分析人员的操作。",
+  "Alert raised": "已触发警报",
+  "Analyst": "分析人员",
+  "Evidence for": "以下警报的证据：",
+  "Nothing has happened in this incident yet.": "此事件中尚未发生任何事情。",
 };
 
 export const TEMPLATES = [
@@ -825,4 +831,5 @@ export const TEMPLATES = [
   "{T1}。序列：{S2}，在 {3} 分钟内（{4} 个事件）。",
   "已导入 {1} 条，跳过 {2} 条，重复 {3} 条，新警报 {4} 条",
   "已读取 {1} 个事件 · 最近事件：{T2}",
+  "显示 {2} 个事件中最新的 {1} 个。",
 ];

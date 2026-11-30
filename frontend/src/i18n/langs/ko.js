@@ -731,6 +731,12 @@ export const PHRASES = {
   "a suspicious PowerShell script": "의심스러운 PowerShell 스크립트",
   "none yet": "아직 없음",
   "Applications that crash.": "충돌하는 응용 프로그램.",
+  "Timeline": "타임라인",
+  "Everything that happened in this incident, oldest first: the events behind its alerts, the alerts, and what analysts did.": "이 인시던트에서 일어난 모든 일(오래된 순): 경고의 근거가 되는 이벤트, 경고, 분석가의 조치.",
+  "Alert raised": "경고 발생",
+  "Analyst": "분석가",
+  "Evidence for": "근거가 되는 경고:",
+  "Nothing has happened in this incident yet.": "이 인시던트에서는 아직 아무 일도 없었습니다.",
 };
 
 export const TEMPLATES = [
@@ -825,4 +831,5 @@ export const TEMPLATES = [
   "{T1}. 순서: {S2}, {3}분 이내({4}개 이벤트).",
   "{1}개 가져옴, {2}개 건너뜀, 중복 {3}개, 새 경고 {4}개",
   "이벤트 {1}개 읽음 · 마지막 이벤트: {T2}",
+  "이벤트 {2}개 중 최신 {1}개를 표시합니다.",
 ];
