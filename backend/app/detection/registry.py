@@ -5,9 +5,10 @@ from app.detection.anomaly import AnomalousIpActivity
 from app.detection.geo_rules import ImpossibleTravel, NewCountryLogin
 from app.detection.chains import CHAIN_CLASSES
 from app.detection.custom import ID_PREFIX, CustomRule, RuleError, validate_params
-from app.detection.windows_rules import (AuditLogCleared, ExplicitCredentialLogon, NewLocalAdministrator,
-                                         NtlmNetworkLogon, RemoteDesktopLogin, ScheduledTaskCreated, ServiceInstalled,
-                                         SuspiciousPowerShell, UsbDevice)
+from app.detection.windows_rules import (AuditLogCleared, DefenderDetection, ExplicitCredentialLogon, FirewallChanged,
+                                         NewLocalAdministrator, NtlmNetworkLogon, RemoteDesktopLogin, ScheduledTaskCreated,
+                                         SecurityToolDisabled, ServiceInstalled, SuspiciousPowerShell, SuspiciousProcess,
+                                         UsbDevice)
 from app.detection.rules import (AccountLockouts, PrivilegeEscalation, RepeatedLoginFailures, Rule, ServiceFailures,
                                  UnknownUsers, UnusualLoginHours)
 
@@ -15,7 +16,8 @@ RULE_CLASSES: dict[str, type[Rule]] = {c.id: c for c in (
     RepeatedLoginFailures, UnusualLoginHours, UnknownUsers, PrivilegeEscalation, ServiceFailures, AccountLockouts,
     AnomalousIpActivity, AuditLogCleared, ServiceInstalled, ScheduledTaskCreated, RemoteDesktopLogin,
     ExplicitCredentialLogon, NtlmNetworkLogon, NewLocalAdministrator, SuspiciousPowerShell, UsbDevice,
-    NewCountryLogin, ImpossibleTravel, *CHAIN_CLASSES)}
+    NewCountryLogin, ImpossibleTravel, DefenderDetection, SecurityToolDisabled, FirewallChanged, SuspiciousProcess,
+    *CHAIN_CLASSES)}
 
 DEFAULT_RULES: list[dict] = [
     {"id": c.id, "name": c.name, "description": c.description, "severity": c.severity.value,

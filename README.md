@@ -176,6 +176,9 @@ In the desktop app, Horizon Events reads the machine's own event logs, so you ne
 | Linux systemd journal (`journalctl`) | same detections, for systems without log files | membership of the `systemd-journal` or `adm` group |
 | macOS unified log (`log show`) | SSH, sudo, login window and screen-sharing activity | an administrator account |
 | Windows PowerShell log | scripts that ran (needs script block logging turned on) | may need the same one-time setup as Security |
+| Windows Defender log | malware Defender found, protection turned off | none |
+| Windows Firewall log | rules and settings added, changed or deleted | none |
+| Sysmon log | programs started with their command line, DNS lookups | Sysmon has to be installed first |
 
 Only these event IDs are read (Security 4625, 4624 for logon types 2, 7, 10 and 11 and for network logons that used NTLM, 4740, 4720, 4728, 4732, 4756, 1102, 4697, 4698, 4648, 6416; System 7031, 7034, 7045, 104; Application 1000; PowerShell 4104). Noisy events such as service logons are deliberately skipped. Collection starts from "now"; the setup screen can also read the last 24 hours. Closing the window stops collection.
 

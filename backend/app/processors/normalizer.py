@@ -19,6 +19,11 @@ _DEFAULT_SEVERITY = {
     EventType.ntlm_logon: Severity.low,
     EventType.powershell_script: Severity.low,
     EventType.usb_device: Severity.low,
+    EventType.process_created: Severity.low,
+    EventType.dns_query: Severity.low,
+    EventType.defender_detection: Severity.high,
+    EventType.security_tool_disabled: Severity.high,
+    EventType.firewall_change: Severity.medium,
     EventType.generic: Severity.low,
 }
 
@@ -32,7 +37,7 @@ def normalize(parsed: dict, source: str) -> Event:
         sev = Severity(str(parsed["severity"]).lower()) if parsed.get("severity") else _DEFAULT_SEVERITY[etype]
     except ValueError:
         sev = _DEFAULT_SEVERITY[etype]
-    meta = {k: parsed[k] for k in ("process", "level", "group", "script", "device", "geo") if parsed.get(k)}
+    meta = {k: parsed[k] for k in ("process", "level", "group", "script", "device", "geo", "command", "query") if parsed.get(k)}
     return Event(
         timestamp=parsed["timestamp"], source=source, event_type=etype, severity=sev,
         message=parsed.get("message", ""), raw=parsed.get("raw", ""),

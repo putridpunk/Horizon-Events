@@ -56,6 +56,17 @@ CHANNELS: dict[str, ChannelSpec] = {
         "Microsoft-Windows-PowerShell/Operational", "Windows PowerShell log",
         "PowerShell scripts that ran (script block logging, event 4104). Windows only writes these if script block "
         "logging is turned on.", event_ids=(4104,)),
+    "Sysmon": ChannelSpec(
+        "Microsoft-Windows-Sysmon/Operational", "Sysmon log",
+        "Programs that were started with their command line, and DNS lookups, as recorded by Sysmon. Sysmon is a free "
+        "Microsoft tool that has to be installed first.", event_ids=(1, 22)),
+    "Defender": ChannelSpec(
+        "Microsoft-Windows-Windows Defender/Operational", "Windows Defender log",
+        "Malware that Defender found, and Defender protection being turned off.",
+        event_ids=(1116, 1117, 1118, 1119, 5001, 5010, 5012)),
+    "Firewall": ChannelSpec(
+        "Microsoft-Windows-Windows Firewall With Advanced Security/Firewall", "Windows Firewall log",
+        "Firewall rules and settings that were added, changed or deleted.", event_ids=(2003, 2004, 2005, 2006, 2033)),
 }
 
 
