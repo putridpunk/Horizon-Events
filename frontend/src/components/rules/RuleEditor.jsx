@@ -171,7 +171,7 @@ export default function RuleEditor({ rule, onSaved, onClose }) {
               <div className="toolbar">
                 <label>Name of the step
                   <input maxLength={80} value={st.label} onChange={(e) => setStep(i, { label: e.target.value })}
-                    aria-label={`Step ${i + 1} name`} placeholder="for example: failed sign-ins" />
+                    aria-label={`Step ${i + 1} name`} placeholder="for example: failed sign-ins" style={{ minWidth: 220 }} />
                 </label>
                 <label>needs at least
                   <input type="number" min="1" max="1000" value={st.count} style={{ width: 90 }}
@@ -211,7 +211,7 @@ export default function RuleEditor({ rule, onSaved, onClose }) {
         <div className="toolbar">
           <label>Look back
             <select value={days} onChange={(e) => setDays(Number(e.target.value))}>
-              {DAYS.map((d) => <option key={d} value={d}>{d} {d === 1 ? "day" : "days"}</option>)}
+              {DAYS.map((d) => <option key={d} value={d}>{`${d} ${d === 1 ? "day" : "days"}`}</option>)}
             </select>
           </label>
           <button type="button" disabled={busy} onClick={test}>Test this rule</button>

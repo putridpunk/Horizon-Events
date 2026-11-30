@@ -720,6 +720,7 @@ export const PHRASES = {
   "Add a step": "Добавить шаг",
   "when all steps happen within": "когда все шаги происходят в течение",
   "Follow the steps separately for each": "Отслеживать шаги отдельно для каждого",
+  "1 day": "1 день",
 };
 
 export const TEMPLATES = [
@@ -810,4 +811,5 @@ export const TEMPLATES = [
   "Шаг {1}, условие {2}: проверка",
   "Шаг {1}, условие {2}: значение",
   "Удалить условие {2} шага {1}",
+  "{1} дн.",
 ];

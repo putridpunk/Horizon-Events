@@ -89,6 +89,7 @@ export const SOURCE_PATTERNS = [
   [/^Step (\d+) condition (\d+) test$/, []],
   [/^Step (\d+) condition (\d+) value$/, []],
   [/^Remove step (\d+) condition (\d+)$/, []],
+  [/^(\d+) days$/, []],
 ];
 
 const fill = (template, groups, phrases) =>
