@@ -821,4 +821,5 @@ export const TEMPLATES = [
   "Usuń warunek {2} kroku {1}",
   "{1} dni",
   "{T1}. Sekwencja: {S2}, w ciągu {3} min ({4} zdarzeń).",
+  "{1} zaimportowano, {2} pominięto, {3} duplikatów, {4} nowych alertów",
 ];

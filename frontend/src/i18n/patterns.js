@@ -91,6 +91,7 @@ export const SOURCE_PATTERNS = [
   [/^Remove step (\d+) condition (\d+)$/, []],
   [/^(\d+) days$/, []],
   [/^(.+?)\. Sequence: (.+), within (\d+) minutes? \((\d+) events\)\.$/, []],
+  [/^(\d+) imported, (\d+) skipped, (\d+) duplicates, (\d+) new alerts$/, []],
 ];
 
 /** "5x failed sign-ins -> a successful sign-in": each step is a phrase, optionally led by a count. */

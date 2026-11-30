@@ -821,4 +821,5 @@ export const TEMPLATES = [
   "Retirer la condition {2} de l'étape {1}",
   "{1} jours",
   "{T1}. Séquence : {S2}, en {3} minute(s) ({4} événements).",
+  "{1} importés, {2} ignorés, {3} doublons, {4} nouvelles alertes",
 ];

@@ -821,4 +821,5 @@ export const TEMPLATES = [
   "Rimuovi la condizione {2} del passaggio {1}",
   "{1} giorni",
   "{T1}. Sequenza: {S2}, in {3} minuto/i ({4} eventi).",
+  "{1} importati, {2} ignorati, {3} duplicati, {4} nuovi avvisi",
 ];

@@ -117,6 +117,11 @@ describe("every language", () => {
       .toBe("Watch the vault. Sequência: 2× door opened → alarm, em 1 minuto(s) (3 eventos).");
   });
 
+  it("translates the message shown after importing a log file", async () => {
+    const tr = await loadTranslator("pt");
+    expect(tr("7 imported, 0 skipped, 0 duplicates, 4 new alerts")).toBe("7 importados, 0 ignorados, 0 duplicados, 4 alertas novos");
+  });
+
   it("returns nothing for English or an unknown language", async () => {
     expect(await loadTranslator("en")).toBeNull();
     expect(await loadTranslator("tlh")).toBeNull();
