@@ -821,4 +821,5 @@ export const TEMPLATES = [
   "Bedingung {2} von Schritt {1} entfernen",
   "{1} Tage",
   "{T1}. Abfolge: {S2}, innerhalb von {3} Minute(n) ({4} Ereignisse).",
+  "{1} importiert, {2} übersprungen, {3} Duplikate, {4} neue Warnungen",
 ];
