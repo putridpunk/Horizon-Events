@@ -33,7 +33,7 @@ export default function SourceRow({ item, checked, onToggle, onCheck, onAccessRe
         <span className={`badge ${STATE_CLASS[shown] ?? "low"}`}>{label}</span>
         {showDetails && (
           <div className="muted">
-            {item.events_read} events read · last event {item.last_activity ? fmtTime(item.last_activity) : "none yet"}
+            {`${item.events_read} events read · last event ${item.last_activity ? fmtTime(item.last_activity) : "none yet"}`}
           </div>
         )}
       </div>

@@ -729,6 +729,8 @@ export const PHRASES = {
   "the audit log was cleared": "审核日志被清除",
   "a remote sign-in": "一次远程登录",
   "a suspicious PowerShell script": "一个可疑的 PowerShell 脚本",
+  "none yet": "暂无",
+  "Applications that crash.": "崩溃的应用程序。",
 };
 
 export const TEMPLATES = [
@@ -822,4 +824,5 @@ export const TEMPLATES = [
   "{1} 天",
   "{T1}。序列：{S2}，在 {3} 分钟内（{4} 个事件）。",
   "已导入 {1} 条，跳过 {2} 条，重复 {3} 条，新警报 {4} 条",
+  "已读取 {1} 个事件 · 最近事件：{T2}",
 ];

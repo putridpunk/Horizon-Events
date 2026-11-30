@@ -729,6 +729,8 @@ export const PHRASES = {
   "the audit log was cleared": "se borró el registro de auditoría",
   "a remote sign-in": "un inicio de sesión remoto",
   "a suspicious PowerShell script": "un script de PowerShell sospechoso",
+  "none yet": "ninguno todavía",
+  "Applications that crash.": "Aplicaciones que fallan.",
 };
 
 export const TEMPLATES = [
@@ -822,4 +824,5 @@ export const TEMPLATES = [
   "{1} días",
   "{T1}. Secuencia: {S2}, en {3} minuto(s) ({4} eventos).",
   "{1} importados, {2} omitidos, {3} duplicados, {4} alertas nuevas",
+  "{1} eventos leídos · último evento {T2}",
 ];

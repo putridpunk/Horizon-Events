@@ -729,6 +729,8 @@ export const PHRASES = {
   "the audit log was cleared": "감사 로그가 삭제됨",
   "a remote sign-in": "원격 로그인",
   "a suspicious PowerShell script": "의심스러운 PowerShell 스크립트",
+  "none yet": "아직 없음",
+  "Applications that crash.": "충돌하는 응용 프로그램.",
 };
 
 export const TEMPLATES = [
@@ -822,4 +824,5 @@ export const TEMPLATES = [
   "{1}일",
   "{T1}. 순서: {S2}, {3}분 이내({4}개 이벤트).",
   "{1}개 가져옴, {2}개 건너뜀, 중복 {3}개, 새 경고 {4}개",
+  "이벤트 {1}개 읽음 · 마지막 이벤트: {T2}",
 ];
