@@ -96,6 +96,38 @@ describe("every language", () => {
     expect(tr("· a note the analyst typed")).toBe("· a note the analyst typed");
   });
 
+  it("translates the alerts and events of the Defender, Firewall and Sysmon sources", async () => {
+    const tr = await loadTranslator("pt");
+    expect(tr("Windows Defender reported Trojan:Win32/Test on WS1.")).toBe("O Windows Defender comunicou Trojan:Win32/Test (WS1).");
+    expect(tr("Windows Defender reported WS1.")).toBe("O Windows Defender comunicou WS1.");
+    expect(tr("Windows Defender detected Trojan:Win32/Test in file:_C:\\a.exe"))
+      .toBe("O Windows Defender detetou Trojan:Win32/Test (file:_C:\\a.exe)");
+    expect(tr("Windows Defender could not act on Trojan:A")).toBe("O Windows Defender não conseguiu agir sobre Trojan:A");
+    expect(tr("Windows Defender real-time protection was turned off")).toBe("A proteção em tempo real do Windows Defender foi desligada");
+    expect(tr("Windows Defender scanning for viruses was turned off.")).toBe("A verificação de vírus do Windows Defender foi desligada.");
+    expect(tr("Windows Firewall rule added: Allow 4444.")).toBe("Regra da Firewall do Windows adicionada: Allow 4444.");
+    expect(tr("Windows Firewall rule deleted: x")).toBe("Regra da Firewall do Windows eliminada: x");
+    expect(tr("Windows Firewall setting changed.")).toBe("Definição da Firewall do Windows alterada.");
+    expect(tr("All Windows Firewall rules were deleted")).toBe("Todas as regras da Firewall do Windows foram eliminadas");
+    expect(tr("DNS lookup: evil.example.com")).toBe("Pesquisa DNS: evil.example.com");
+    expect(tr("DNS lookup")).toBe("Pesquisa DNS");
+    expect(tr("Process started: C:\\Windows\\certutil.exe certutil -urlcache")).toBe("Processo iniciado: C:\\Windows\\certutil.exe certutil -urlcache");
+    expect(tr("A program was started with a command line that attackers often use: certutil -urlcache"))
+      .toBe("Foi iniciado um programa com uma linha de comandos que os atacantes costumam usar: certutil -urlcache");
+    // something else that merely starts the same way is data
+    expect(tr("Windows Defender reported nothing useful to me")).toBe("Windows Defender reported nothing useful to me");
+  });
+
+  it("translates the same texts in every language", async () => {
+    for (const code of ["fr", "es", "de", "it", "pl", "ru", "el", "zh", "ja", "ko", "ar"]) {
+      const tr = await loadTranslator(code);
+      for (const text of ["Windows Defender detected Trojan:A in C:\\a.exe", "Windows Firewall rule added: Allow 4444.",
+        "DNS lookup: a.example.com", "Process started: x.exe", "Windows Defender real-time protection was turned off"]) {
+        expect(tr(text), `${code}: ${text}`).not.toBe(text);
+      }
+    }
+  });
+
   it("translates the rule name inside an incident's history lines", async () => {
     const tr = await loadTranslator("pt");
     expect(tr("ALT-000001 Repeated login failures (automatic)")).toBe("ALT-000001 Falhas de início de sessão repetidas (automático)");

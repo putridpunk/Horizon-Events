@@ -94,6 +94,16 @@ export const SOURCE_PATTERNS = [
   [/^(\d+) imported, (\d+) skipped, (\d+) duplicates, (\d+) new alerts$/, []],
   [/^(\d+) events read · last event (.+)$/, []],
   [/^Showing the newest (\d+) of (\d+) events\.$/, []],
+  [/^(Windows Defender reported) (.+?) on (.+)\.$/, [1]],
+  [/^(Windows Defender reported) (.+)\.$/, [1]],
+  [/^(Windows Defender (?:detected|took action on|could not act on|failed to act on)) (.+?) in (.+)$/, [1]],
+  [/^(Windows Defender (?:detected|took action on|could not act on|failed to act on)) (.+)$/, [1]],
+  [/^(Windows Defender (?:real-time protection|scanning for malware|scanning for viruses) was turned off)\.$/, [1]],
+  [/^(Windows Firewall (?:rule added|rule changed|rule deleted|setting changed)|All Windows Firewall rules were deleted)\.$/, [1]],
+  [/^(Windows Firewall (?:rule added|rule changed|rule deleted|setting changed)): (.+?)(\.?)$/, [1]],
+  [/^Process started: (.+)$/, []],
+  [/^DNS lookup: (.+)$/, []],
+  [/^A program was started with a command line that attackers often use: (.+)$/, []],
 ];
 
 /** "5x failed sign-ins -> a successful sign-in": each step is a phrase, optionally led by a count. */
