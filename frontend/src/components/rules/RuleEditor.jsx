@@ -171,7 +171,7 @@ export default function RuleEditor({ rule, onSaved, onClose }) {
               <div className="toolbar">
                 <label>Name of the step
                   <input maxLength={80} value={st.label} onChange={(e) => setStep(i, { label: e.target.value })}
-                    aria-label={`Step ${i + 1} name`} placeholder="for example: failed sign-ins" style={{ minWidth: 220 }} />
+                    aria-label={`Step ${i + 1} name`} placeholder="for example: failed sign-ins" style={{ width: 340, maxWidth: "100%" }} />
                 </label>
                 <label>needs at least
                   <input type="number" min="1" max="1000" value={st.count} style={{ width: 90 }}
