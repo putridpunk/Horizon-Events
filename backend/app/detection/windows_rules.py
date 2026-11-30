@@ -198,3 +198,102 @@ class UsbDevice(Rule):
             d.key = f"{self.id}|{device}|"
             out.append(d)
         return out
+
+
+class DefenderDetection(Rule):
+    id = "HZ-024"
+    name = "Windows Defender found a threat"
+    description = "Windows Defender reported malware on a computer. Check that it was dealt with."
+    severity = Severity.high
+    event_types = [EventType.defender_detection]
+    default_params: dict = {}
+
+    def evaluate(self, new_events, history):
+        groups = defaultdict(list)
+        for e in new_events:
+            if e.event_type in self.event_types:
+                groups[(e.host or "", e.service or "")].append(e)
+        out: list[Detection] = []
+        for (host, threat), evs in groups.items():
+            worst = max(evs, key=lambda e: {"low": 0, "medium": 1, "high": 2, "critical": 3}[e.severity.value])
+            who = next((e.username for e in evs if e.username), None)
+            noun = f"{threat} on {host}" if threat and host else threat or host or "a computer"
+            d = self._detection(evs, severity=worst.severity if worst.severity is Severity.critical else None, user=who,
+                                description=f"Windows Defender reported {noun}.")
+            d.key = f"{self.id}|{host}|{threat}"
+            out.append(d)
+        return out
+
+
+class SecurityToolDisabled(Rule):
+    id = "HZ-025"
+    name = "Security protection turned off"
+    description = "Windows Defender protection was turned off. Attackers do this before running malware."
+    severity = Severity.high
+    event_types = [EventType.security_tool_disabled]
+    default_params: dict = {}
+
+    def evaluate(self, new_events, history):
+        groups = defaultdict(list)
+        for e in new_events:
+            if e.event_type in self.event_types:
+                groups[(e.host or "", e.message)].append(e)
+        out: list[Detection] = []
+        for (host, message), evs in groups.items():
+            d = self._detection(evs, description=f"{message}.")
+            d.key = f"{self.id}|{host}|{message}"
+            out.append(d)
+        return out
+
+
+class FirewallChanged(Rule):
+    id = "HZ-026"
+    name = "Windows Firewall changed"
+    description = "A Windows Firewall rule or setting was changed. Check that you expected it."
+    severity = Severity.medium
+    event_types = [EventType.firewall_change]
+    default_params = {"ignore": []}
+
+    def evaluate(self, new_events, history):
+        skip = [p.lower() for p in self.params["ignore"] if p]
+        groups = defaultdict(list)
+        for e in new_events:
+            if e.event_type in self.event_types and not any((e.service or "").lower().startswith(p) for p in skip):
+                groups[(e.host or "", e.service or "")].append(e)
+        out: list[Detection] = []
+        for (host, rule), evs in groups.items():
+            who = next((e.username for e in evs if e.username), None)
+            d = self._detection(evs, user=who, description=f"{evs[0].message}.")
+            d.key = f"{self.id}|{host}|{rule}"
+            out.append(d)
+        return out
+
+
+class SuspiciousProcess(Rule):
+    id = "HZ-027"
+    name = "Suspicious process started"
+    description = "A program was started with a command line that attackers often use (needs Sysmon)."
+    severity = Severity.high
+    event_types = [EventType.process_created]
+    default_params = {"keywords": [
+        "certutil -urlcache", "certutil.exe -urlcache", "bitsadmin /transfer", "mshta http", "regsvr32 /s /n /u /i:http",
+        "rundll32 javascript:", "vssadmin delete shadows", "wmic shadowcopy delete", "wbadmin delete catalog",
+        "bcdedit /set {default} recoveryenabled no", "net user /add", "whoami /priv", "procdump -ma lsass",
+        "comsvcs.dll, minidump", "sekurlsa", "invoke-mimikatz", "-encodedcommand", " -enc ", "frombase64string"]}
+
+    def evaluate(self, new_events, history):
+        keys = [k.lower() for k in self.params["keywords"] if k]
+        groups = defaultdict(list)
+        for e in new_events:
+            if e.event_type not in self.event_types:
+                continue
+            text = f"{e.metadata.get('command', '')} {e.raw}".lower()
+            if any(k in text for k in keys):
+                groups[(e.host or "", e.username or "")].append(e)
+        out: list[Detection] = []
+        for (host, user), evs in groups.items():
+            shown = (evs[0].metadata.get("command") or evs[0].message)[:160]
+            d = self._detection(evs, user=user or None, description=f"{self.description.split(' (')[0]}: {shown}")
+            d.key = f"{self.id}|{host}|{user}|{shown[:80]}"
+            out.append(d)
+        return out

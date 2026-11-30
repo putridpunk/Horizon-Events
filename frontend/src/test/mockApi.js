@@ -18,6 +18,7 @@ export function mockApiDefaults() {
   m.listEvents.mockImplementation(later({ items: [], total: 0 }));
   m.listAlerts.mockImplementation(later({ items: [], total: 0 }));
   m.listIncidents.mockImplementation(later({ items: [], total: 0 }));
+  m.getIncidentTimeline.mockImplementation(later({ incident_id: "INC-000001", entries: [], event_count: 0, shown_events: 0, truncated: false }));
   m.getModelStatus.mockImplementation(later({ trained: false, trained_at: null, windows: 0, source: null, features: ["events", "failures"] }));
   m.getIntelStatus.mockImplementation(later({ feeds: [], min_refresh_minutes: 60 }));
   m.getWatcherStatus.mockImplementation(later({ enabled: false }));

@@ -1,7 +1,7 @@
 import { act, fireEvent, render, renderHook, screen } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import ThemeToggle from "./ThemeToggle.jsx";
-import { getTheme, initTheme, setTheme, subscribe, useTheme } from "./theme.js";
+import { getTheme, initTheme, setTheme, setThemeWithWave, subscribe, useTheme } from "./theme.js";
 import useChartColors from "./useChartColors.js";
 
 const root = document.documentElement;
@@ -95,5 +95,71 @@ describe("useChartColors", () => {
     for (const key of ["text", "grid", "accent", "critical", "high", "medium", "low", "surface"]) {
       expect(result.current[key]).toMatch(/^#[0-9a-f]{6}$/i);
     }
+  });
+});
+
+describe("the wave", () => {
+  const stubTransition = () => {
+    const animate = vi.fn();
+    root.animate = animate;
+    let callback;
+    document.startViewTransition = vi.fn((fn) => {
+      callback = fn;
+      return { ready: Promise.resolve() };
+    });
+    return { animate, run: () => callback() };
+  };
+  afterEach(() => {
+    delete document.startViewTransition;
+    delete root.animate;
+  });
+
+  it("changes the theme at once where the browser has no view transitions", () => {
+    initTheme();
+    setThemeWithWave("dark", { x: 5, y: 5 });
+    expect(getTheme()).toBe("dark");
+  });
+
+  it("changes the theme inside a view transition and spreads the new one from the click", async () => {
+    initTheme();
+    const t = stubTransition();
+    setThemeWithWave("dark", { x: 100, y: 40 });
+    expect(document.startViewTransition).toHaveBeenCalledTimes(1);
+    expect(getTheme()).toBe("light"); // not before the old picture is taken
+    await t.run();
+    expect(getTheme()).toBe("dark");
+    await Promise.resolve();
+    await Promise.resolve();
+    const [frames, options] = t.animate.mock.calls[0];
+    expect(frames.clipPath[0]).toBe("circle(0px at 100px 40px)");
+    expect(frames.clipPath[1]).toMatch(/^circle\(\d+(\.\d+)?px at 100px 40px\)$/);
+    expect(options.pseudoElement).toBe("::view-transition-new(root)");
+  });
+
+  it("skips the animation for people who asked for less motion", () => {
+    initTheme();
+    const t = stubTransition();
+    vi.spyOn(window, "matchMedia").mockReturnValue({ matches: true });
+    setThemeWithWave("dark", { x: 1, y: 1 });
+    expect(document.startViewTransition).not.toHaveBeenCalled();
+    expect(getTheme()).toBe("dark");
+    expect(t.animate).not.toHaveBeenCalled();
+  });
+
+  it("does nothing for the theme already shown or an invalid one", () => {
+    initTheme();
+    const t = stubTransition();
+    setThemeWithWave("light", { x: 1, y: 1 });
+    setThemeWithWave("neon", { x: 1, y: 1 });
+    expect(document.startViewTransition).not.toHaveBeenCalled();
+    expect(t.animate).not.toHaveBeenCalled();
+  });
+
+  it("the toggle button starts the wave from its own position", () => {
+    initTheme();
+    stubTransition();
+    render(<ThemeToggle />);
+    fireEvent.click(screen.getByRole("button", { name: "Switch to dark theme" }));
+    expect(document.startViewTransition).toHaveBeenCalledTimes(1);
   });
 });

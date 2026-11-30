@@ -4,6 +4,7 @@ import { addIncidentNote, getIncident, mergeIncident, removeIncidentAlert, updat
 import { fmtTime } from "../services/constants.js";
 import { ErrorBanner, SeverityBadge, StatusBadge } from "./common.jsx";
 import IntelBadge from "./IntelBadge.jsx";
+import IncidentTimeline from "./IncidentTimeline.jsx";
 import TechniqueBadges from "./TechniqueBadges.jsx";
 import { Drawer } from "./overlay.jsx";
 
@@ -117,6 +118,9 @@ export default function IncidentDrawer({ incidentId, others, onClose, onChanged 
                 </tbody>
               </table>
             </div>
+
+            <h2>Timeline</h2>
+            <IncidentTimeline incidentId={incidentId} />
 
             <h2>Audit trail</h2>
             <ul className="timeline">

@@ -146,3 +146,48 @@ def test_startup_backfill_groups_existing_alerts(client, engine):
         assert IncidentManager(IncidentRepository(s)).backfill() == 3
         s.commit()
     assert incident_list(client)["total"] == 2
+
+
+# ---- timeline --------------------------------------------------------------------------------------------------
+def test_the_timeline_puts_events_alerts_and_analyst_actions_in_time_order(client):
+    upload(client)
+    inc = brute_force_incident(client)
+    client.post(f"/api/incidents/{inc['id']}/notes", json={"text": "Looking into it"})
+    t = client.get(f"/api/incidents/{inc['id']}/timeline").json()
+    assert t["incident_id"] == inc["incident_id"]
+    kinds = [e["kind"] for e in t["entries"]]
+    assert {"event", "alert", "history"} <= set(kinds)
+    times = [e["at"] for e in t["entries"]]
+    assert times == sorted(times)
+    alert_codes = {a["alert_id"] for a in inc["alerts"]}
+    assert {e["alert_id"] for e in t["entries"] if e["kind"] == "alert"} == alert_codes
+    # every event says which alerts it is evidence for, and those alerts belong to the incident
+    for e in (e for e in t["entries"] if e["kind"] == "event"):
+        assert e["alerts"] and set(e["alerts"]) <= alert_codes
+    assert t["event_count"] == sum(1 for k in kinds if k == "event") and not t["truncated"]
+    assert any(e["kind"] == "history" and e["detail"] == "Looking into it" for e in t["entries"])
+
+
+def test_an_event_behind_two_alerts_appears_once(client):
+    upload(client)
+    inc = brute_force_incident(client)
+    t = client.get(f"/api/incidents/{inc['id']}/timeline").json()
+    ids = [e["id"] for e in t["entries"] if e["kind"] == "event"]
+    assert len(ids) == len(set(ids))
+
+
+def test_the_timeline_of_a_missing_incident_is_404(client):
+    assert client.get("/api/incidents/9999/timeline").status_code == 404
+
+
+def test_the_timeline_keeps_the_newest_events_when_there_are_too_many(client, monkeypatch):
+    from app.api import incidents
+    upload(client)
+    inc = brute_force_incident(client)
+    full = client.get(f"/api/incidents/{inc['id']}/timeline").json()
+    assert full["event_count"] > 2
+    monkeypatch.setattr(incidents, "TIMELINE_EVENT_LIMIT", 2)
+    cut = client.get(f"/api/incidents/{inc['id']}/timeline").json()
+    assert cut["truncated"] and cut["shown_events"] == 2 and cut["event_count"] == full["event_count"]
+    newest = [e["id"] for e in full["entries"] if e["kind"] == "event"][-2:]
+    assert [e["id"] for e in cut["entries"] if e["kind"] == "event"] == newest

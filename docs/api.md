@@ -4,7 +4,7 @@ Interactive documentation is served at `/docs` when the backend runs.
 
 | Method | Path | Purpose |
 | --- | --- | --- |
-| POST | `/api/imports` | Multipart upload: `file`, `source_type` (`linux_auth`, `linux_syslog`, `windows`, `application`, `json`). 413 above 10 MB, 422 for an unknown type. |
+| POST | `/api/imports` | Multipart upload: `file`, `source_type` (`auto`, the default, or `linux_auth`, `linux_syslog`, `windows`, `application`, `json`). With `auto` the type is worked out from the content and returned as `source_type`; a Windows `.evtx` file is read through `wevtutil` (Windows only, 415 elsewhere). 413 above 10 MB, 422 for an unknown type. |
 | GET | `/api/events` | Filters `query` (the search language, 422 with an explanation when it cannot be understood), `q` (plain text, older), `source, event_type, severity, start, end`; pagination `limit, offset`. Returns `{items, total}`. |
 | GET | `/api/events/export` | Same filters as the list plus `format` (`csv` or `json`) and `limit` (up to 50,000, default 10,000); newest first; `X-Total-Matches` header. |
 | GET | `/api/events/{id}` | One event including the raw log line. |
@@ -31,6 +31,7 @@ Interactive documentation is served at `/docs` when the backend runs.
 | POST | `/api/intel/refresh` | Body `{feeds?: [...]}`. Downloads the public feeds (the only network action; at most once an hour per feed). 422 for an unknown feed. Alerts and event details carry an `intel` field. |
 | GET | `/api/incidents` | Filters `status, severity`; ordered by severity then last activity. |
 | GET | `/api/incidents/{id}` | Incident with alerts (including `intel`), audit history, IPs, accounts and ATT&CK techniques. |
+| GET | `/api/incidents/{id}/timeline` | Everything in the incident in time order: `entries` of kind `event` (each says which alerts it is evidence for), `alert` (placed at the last event that raised it) and `history`. Events are listed once; above 500 only the newest are kept (`truncated`). |
 | PATCH | `/api/incidents/{id}` | Body `{status?, title?, note?}`; 422 for an illegal transition or empty title. |
 | POST | `/api/incidents/{id}/notes` | Body `{text}`. |
 | POST / DELETE | `/api/incidents/{id}/alerts`, `/api/incidents/{id}/alerts/{alert_id}` | Move an alert into an incident (body `{alert_id}`) or remove it (it will not be regrouped automatically). |

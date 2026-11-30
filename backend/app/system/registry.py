@@ -18,7 +18,8 @@ def build_collectors() -> list[Collector]:
     if sys.platform == "win32":
         return [WindowsEventLogCollector("Security", refine=make_security_refine()),
                 WindowsEventLogCollector("System"), WindowsEventLogCollector("Application"),
-                WindowsEventLogCollector("PowerShell")]
+                WindowsEventLogCollector("PowerShell"), WindowsEventLogCollector("Defender"),
+                WindowsEventLogCollector("Firewall"), WindowsEventLogCollector("Sysmon")]
     if sys.platform.startswith("linux"):
         return [*default_linux_collectors(), JournaldCollector()]
     if sys.platform == "darwin":

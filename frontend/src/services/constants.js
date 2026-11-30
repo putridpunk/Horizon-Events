@@ -18,6 +18,11 @@ export const EVENT_TYPES = [
   "ntlm_logon",
   "powershell_script",
   "usb_device",
+  "process_created",
+  "dns_query",
+  "defender_detection",
+  "security_tool_disabled",
+  "firewall_change",
   "generic",
 ];
 export const STATUSES = ["OPEN", "INVESTIGATING", "RESOLVED"];

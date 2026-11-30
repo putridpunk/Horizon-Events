@@ -33,6 +33,11 @@ class EventType(str, Enum):
     ntlm_logon = "ntlm_logon"
     powershell_script = "powershell_script"
     usb_device = "usb_device"
+    process_created = "process_created"
+    dns_query = "dns_query"
+    defender_detection = "defender_detection"
+    security_tool_disabled = "security_tool_disabled"
+    firewall_change = "firewall_change"
     generic = "generic"
 
 

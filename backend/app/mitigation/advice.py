@@ -97,6 +97,22 @@ ADVICE: dict[str, list[str]] = {
         "Read the script that ran and find out who signed in remotely; if it was not you, disconnect the computer.",
         "Change the password of the account used and check the computer for new accounts, services and tasks.",
     ],
+    "HZ-024": [
+        "Open Windows Security and check that the threat was removed or quarantined.",
+        "If it could not be removed, run a full scan and disconnect the computer until it is clean.",
+    ],
+    "HZ-025": [
+        "Turn Windows Defender protection back on and find out who turned it off and why.",
+        "If you did not do it, treat the computer as compromised and run a full scan.",
+    ],
+    "HZ-026": [
+        "Open Windows Firewall and check that the rule or setting is one you expected.",
+        "If you did not make the change, remove the rule and look for what created it.",
+    ],
+    "HZ-027": [
+        "Find the program that started this command and who ran it; if it was not expected, stop it.",
+        "Check the computer for new accounts, services, scheduled tasks and downloaded files.",
+    ],
     "HZ-008": [
         "Do not open or run the file. Quarantining it moves it out of the way without deleting it, and it can be restored.",
         "If you downloaded it from the internet, delete the original download and note where it came from.",
