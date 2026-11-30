@@ -122,6 +122,12 @@ describe("every language", () => {
     expect(tr("7 imported, 0 skipped, 0 duplicates, 4 new alerts")).toBe("7 importados, 0 ignorados, 0 duplicados, 4 alertas novos");
   });
 
+  it("translates the reading status of a data source", async () => {
+    const tr = await loadTranslator("pt");
+    expect(tr("0 events read · last event none yet")).toBe("0 eventos lidos · último evento ainda nenhum");
+    expect(tr("12 events read · last event 30/11/2026, 17:00")).toBe("12 eventos lidos · último evento 30/11/2026, 17:00");
+  });
+
   it("returns nothing for English or an unknown language", async () => {
     expect(await loadTranslator("en")).toBeNull();
     expect(await loadTranslator("tlh")).toBeNull();
