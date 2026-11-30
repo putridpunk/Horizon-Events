@@ -15,7 +15,7 @@ def test_full_import_generates_expected_alerts(session):
     by_rule = {}
     for a in alerts:
         by_rule.setdefault(a.rule_id, []).append(a)
-    assert set(by_rule) == {"HZ-001", "HZ-002", "HZ-003", "HZ-004", "HZ-005", "HZ-006"}
+    assert set(by_rule) == {"HZ-001", "HZ-002", "HZ-003", "HZ-004", "HZ-005", "HZ-006", "HZ-020"}  # HZ-020: brute force, then access
     brute = by_rule["HZ-001"][0]
     assert (brute.severity, brute.source_ip, brute.username, brute.occurrences) == ("critical", "192.168.1.15", "admin", 12)
     assert alerts[0].severity == "critical"

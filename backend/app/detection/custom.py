@@ -17,6 +17,8 @@ from collections import defaultdict
 from datetime import timedelta
 
 from app.detection.rules import Rule, _best_window
+from app.detection.sequences import (MAX_LABEL_LENGTH, MAX_STEP_COUNT, MAX_STEPS, MIN_STEPS, SEQUENCE_GROUP_BY,
+                                      evaluate_sequence)
 from app.domain import SEVERITY_RANK, Detection, Event, EventType, Severity
 
 ID_PREFIX = "CR-"
@@ -110,9 +112,43 @@ def _validate_node(node, depth: int, counter: list[int]):
     return clean
 
 
+def _validate_sequence(params: dict) -> dict:
+    steps = params["steps"]
+    if not isinstance(steps, list) or not MIN_STEPS <= len(steps) <= MAX_STEPS:
+        raise RuleError(f"A sequence needs between {MIN_STEPS} and {MAX_STEPS} steps.")
+    counter, clean = [0], []
+    for i, step in enumerate(steps, 1):
+        if not isinstance(step, dict) or "when" not in step:
+            raise RuleError(f"Step {i} needs conditions: add at least one.")
+        try:
+            count = int(step.get("count", 1))
+        except (TypeError, ValueError):
+            raise RuleError(f"The count of step {i} must be a whole number.") from None
+        if not 1 <= count <= MAX_STEP_COUNT:
+            raise RuleError(f"The count of step {i} must be between 1 and {MAX_STEP_COUNT}.")
+        label = str(step.get("label") or "").strip()
+        if len(label) > MAX_LABEL_LENGTH:
+            raise RuleError(f"The name of step {i} can have at most {MAX_LABEL_LENGTH} characters.")
+        clean.append({"label": label, "count": count, "when": _validate_node(step["when"], 1, counter)})
+    try:
+        window = int(params.get("window_minutes", 30))
+    except (TypeError, ValueError):
+        raise RuleError("The number of minutes must be a whole number.") from None
+    if not 1 <= window <= MAX_WINDOW_MINUTES:
+        raise RuleError(f"The time window must be between 1 minute and {MAX_WINDOW_MINUTES} minutes (one week).")
+    group_by = params.get("group_by", "source_ip")
+    if group_by not in SEQUENCE_GROUP_BY:
+        raise RuleError(f"A sequence is grouped by one of: {', '.join(SEQUENCE_GROUP_BY)}.")
+    return {"steps": clean, "window_minutes": window, "group_by": group_by}
+
+
 def validate_params(params: dict | None) -> dict:
     """Return the cleaned parameters of a custom rule, or raise RuleError saying what is wrong."""
     params = params or {}
+    if "steps" in params:
+        if "when" in params:
+            raise RuleError("A rule is either one set of conditions or a sequence of steps, not both.")
+        return _validate_sequence(params)
     if "when" not in params:
         raise RuleError("A rule needs conditions: add at least one.")
     when = _validate_node(params["when"], 1, [0])
@@ -204,19 +240,38 @@ def _type_hint(node: dict) -> list[EventType]:
     return []
 
 
+def sequence_event_types(steps: list[dict]) -> list[EventType]:
+    """Event types to read from history for a sequence: those its steps can match (all types if a step is open)."""
+    types: set[EventType] = set()
+    for step in steps:
+        hint = _type_hint(step["when"])
+        if not hint:
+            return list(EventType)
+        types.update(hint)
+    return sorted(types, key=lambda t: t.value)
+
+
 class CustomRule(Rule):
-    default_params = {"threshold": 1, "window_minutes": 10, "group_by": "none"}
+    default_params: dict = {}
 
     def __init__(self, rule_id: str, name: str, description: str, severity, params: dict | None):
         super().__init__(severity=severity, params=params)
         self.id, self.name, self.description = rule_id, name, description
-        self.event_types = _type_hint(self.params["when"]) or list(EventType)
+        if "steps" in self.params:
+            self.event_types = sequence_event_types(self.params["steps"])
+        else:
+            self.event_types = _type_hint(self.params["when"]) or list(EventType)
 
     def _group_value(self, event: Event) -> str | None:
         group_by = self.params["group_by"]
         return "" if group_by == "none" else (_value(event, group_by) or None)
 
     def evaluate(self, new_events, history) -> list[Detection]:
+        if "steps" in self.params:
+            return evaluate_sequence(
+                self.id, self.params["steps"], self.params["window_minutes"], self.params["group_by"], new_events,
+                history, self.event_types, matches, severity=self.severity, label=self.name,
+                description=self.description)
         tree, threshold = self.params["when"], self.params["threshold"]
         group_by, window = self.params["group_by"], timedelta(minutes=self.params["window_minutes"])
         groups: dict[str, list[Event]] = defaultdict(list)

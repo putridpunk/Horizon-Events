@@ -23,6 +23,10 @@ Rules are stored in the `detection_rules` table and can be changed through `PATC
 | HZ-017 | External device connected | `usb_device` | A new external device was recognised (event 6416): **low**; one alert per device | `ignore` |
 | HZ-018 | Sign-in from a new country | `authentication_success`, `remote_login` | An account signs in from a country it has not used in the last 90 days (and has signed in before): **medium**. **Needs a location database.** | `lookback_days`, `min_history`, `ignore_countries` |
 | HZ-019 | Impossible travel | `authentication_success`, `remote_login` | Two sign-ins by one account too far apart for the time between them (over 500 km at over 900 km/h; or, with no coordinates, a different country within an hour): **high**. **Needs a location database.** | `window_hours`, `max_speed_kmh`, `min_distance_km`, `country_change_hours` |
+| HZ-020 | Brute force, then access | `authentication_failure`, `authentication_success` | 5 or more failed sign-ins from one address, then a successful one from the same address within 30 minutes: **critical**. An attack chain. | `steps`, `window_minutes`, `group_by` |
+| HZ-021 | Sign-in, then persistence | `authentication_success`, `remote_login`, `service_installed`, `scheduled_task_created` | An account signs in and installs a service or creates a scheduled task within 15 minutes: **high**. An attack chain. | `steps`, `window_minutes`, `group_by` |
+| HZ-022 | Privileged activity, then log cleared | `privilege_escalation`, `explicit_credentials`, `log_cleared` | Privileged activity on a computer, then its audit log cleared within 60 minutes: **critical**. An attack chain. | `steps`, `window_minutes`, `group_by` |
+| HZ-023 | Remote login, then suspicious PowerShell | `remote_login`, `powershell_script` | A remote sign-in, then a PowerShell script with an attacker pattern on the same computer within 30 minutes: **high**. An attack chain. | `steps`, `window_minutes`, `group_by` |
 
 Windows event IDs recognised: 4624 (success; logon type 10 is Remote Desktop, type 3 with NTLM is an NTLM network logon), 4625 (failure; sub-status `0xC0000064` means unknown user), 4648 (explicit credentials), 4740 (lockout), 4672/4728/4732/4756 (privilege), 4697/7045 (service installed), 4698 (task created), 1102/104 (log cleared), 4104 (PowerShell script block), 6416 (external device), 7031/7034 (service failure).
 
@@ -58,6 +62,29 @@ Through the API: `POST /api/rules/custom`, `PUT`/`DELETE /api/rules/custom/{id}`
 ### Testing a rule on the past
 
 *Test this rule* (in the editor) and *Tune and test* (for built-in rules) answer "what would this have flagged over the last 1 to 90 days?" with the settings on screen, **without saving anything or sending notifications** (`POST /api/rules/replay`). The whole period is evaluated as one batch, so live alerts can be split a little differently, but the same activity is flagged. Up to 50,000 events (the newest) are examined.
+
+## Attack chains (HZ-020 to HZ-023)
+
+A chain is a list of steps that must happen in order, for the same address, account or computer, inside a time
+window. One step alone is often routine; the same steps in this order, close together, usually are not. The alert
+carries every event of the chain, and its description says the sequence, for example "5x failed sign-ins -> a
+successful sign-in, within 12 minutes (6 events)". Because it names the address or the account, it joins the same
+incident as the alerts of its separate steps.
+
+```json
+{"steps": [{"label": "failed sign-ins", "count": 5, "when": {"all": [{"field": "event_type", "op": "eq", "value": "authentication_failure"}]}},
+           {"label": "a successful sign-in", "when": {"all": [{"field": "event_type", "op": "eq", "value": "authentication_success"}]}}],
+ "window_minutes": 30, "group_by": "source_ip"}
+```
+
+- 2 to 6 steps. Each step is a condition tree like the ones in "Rules of your own", and `count` (default 1) says how
+  many matching events it needs before the next step can start. A step only counts events that come after the events
+  of the step before.
+- `group_by` is `source_ip`, `username` or `host`. Events without that value are ignored.
+- The chain must fit in `window_minutes` from its first event to its last, and must include at least one new event,
+  so the same chain is not reported again every time later events arrive.
+- You can write your own chain in **Detection rules > Add a rule > A sequence of steps**, try it on the past, and
+  tune the four built-in ones like any other rule (their settings are this same JSON).
 
 ## Sign-in locations (HZ-018, HZ-019)
 

@@ -5,7 +5,7 @@ import hashlib
 import logging
 import os
 import threading
-from datetime import datetime
+from datetime import datetime, timedelta
 from typing import Callable
 
 from sqlalchemy import select
@@ -80,6 +80,10 @@ def record_detection(session: Session, finding: Finding, sha256: str | None, now
         message=message, raw=f"{now.isoformat()}|{finding.path}|{finding.threat}|{sha256 or ''}",
         metadata={"path": finding.path, "threat": finding.threat, "sha256": sha256, "engine": "Microsoft Defender"})
     stored = EventRepository(session).add_many([event])
+    if not stored:  # two detections in the same clock tick look like the same event: store this one apart
+        event.timestamp = now + timedelta(microseconds=1)
+        event.raw += "|repeat"
+        stored = EventRepository(session).add_many([event])
     ensure_default_rules(session)
     detection = Detection(
         rule_id=RULE_ID, rule_name=RULE_NAME, severity=Severity.critical,
