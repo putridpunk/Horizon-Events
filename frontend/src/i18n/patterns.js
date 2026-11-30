@@ -74,12 +74,21 @@ export const SOURCE_PATTERNS = [
   [/^(Enable|Disable) (.+)$/, [1]],
   [/^Delete saved search (.+)$/, []],
   [/^Delete (.+)$/, []],
-  [/^Remove (.+)$/, []],
+  [/^Remove (?!step )(.+)$/, []],
   [/^Move (.+) up$/, []],
   [/^Move (.+) down$/, []],
   [/^(.+) enabled$/, []],
   [/^Edit (.+)$/, []],
   [/^Tune (.+)$/, []],
+  [/^Step (\d+)$/, []],
+  [/^Step (\d+) name$/, []],
+  [/^Step (\d+) count$/, []],
+  [/^Remove step (\d+)$/, []],
+  [/^Step (\d+) condition (\d+)$/, []],
+  [/^Step (\d+) condition (\d+) field$/, []],
+  [/^Step (\d+) condition (\d+) test$/, []],
+  [/^Step (\d+) condition (\d+) value$/, []],
+  [/^Remove step (\d+) condition (\d+)$/, []],
 ];
 
 const fill = (template, groups, phrases) =>

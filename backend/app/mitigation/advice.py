@@ -81,6 +81,22 @@ ADVICE: dict[str, list[str]] = {
         "Two sign-ins this far apart this quickly usually mean one of them is not the owner, or a VPN is involved.",
         "Ask the owner, then change the password and review recent activity of the account if it was not them.",
     ],
+    "HZ-020": [
+        "Treat the account as taken over: change its password now and sign it out everywhere.",
+        "Block the source address and check what the account did after it signed in.",
+    ],
+    "HZ-021": [
+        "Check that the new service or scheduled task is one you expected. If not, disable it and note where its file is.",
+        "If the sign-in was not the account's owner, change the password and review its recent activity.",
+    ],
+    "HZ-022": [
+        "Treat the computer as compromised until shown otherwise: clearing the audit log is how attackers hide.",
+        "Look for the logs kept elsewhere (a log server, backups) to see what happened before they were cleared.",
+    ],
+    "HZ-023": [
+        "Read the script that ran and find out who signed in remotely; if it was not you, disconnect the computer.",
+        "Change the password of the account used and check the computer for new accounts, services and tasks.",
+    ],
     "HZ-008": [
         "Do not open or run the file. Quarantining it moves it out of the way without deleting it, and it can be restored.",
         "If you downloaded it from the internet, delete the original download and note where it came from.",

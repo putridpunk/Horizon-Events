@@ -9,6 +9,7 @@ from app.database.models import DetectionRuleRow
 from app.database.repositories import RuleRepository
 from app.detection import replay as replaying
 from app.detection import sigma
+from app.detection.chains import CHAIN_CLASSES
 from app.detection.custom import ID_PREFIX, RuleError, validate_params
 from app.domain import Severity
 from app.services.ingestion import ensure_default_rules
@@ -68,6 +69,8 @@ def _create(session: Session, name: str, description: str, severity: str, params
     session.commit()
     return row
 
+CHAIN_IDS = {c.id for c in CHAIN_CLASSES}
+
 
 @router.get("")
 def list_rules(session: Session = Depends(get_session)):
@@ -84,7 +87,7 @@ def update_rule(rule_id: str, body: RuleUpdate, session: Session = Depends(get_s
     if current is None:
         raise HTTPException(404, "Rule not found")
     params = {**current.params, **body.params} if body.params is not None else None
-    if params is not None and rule_id.startswith(ID_PREFIX):
+    if params is not None and (rule_id.startswith(ID_PREFIX) or rule_id in CHAIN_IDS):
         params = _validated(params)
     row = repo.update(rule_id, enabled=body.enabled, severity=body.severity.value if body.severity else None,
                       params=params)

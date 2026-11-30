@@ -3,6 +3,7 @@ from __future__ import annotations
 
 from app.detection.anomaly import AnomalousIpActivity
 from app.detection.geo_rules import ImpossibleTravel, NewCountryLogin
+from app.detection.chains import CHAIN_CLASSES
 from app.detection.custom import ID_PREFIX, CustomRule, RuleError, validate_params
 from app.detection.windows_rules import (AuditLogCleared, ExplicitCredentialLogon, NewLocalAdministrator,
                                          NtlmNetworkLogon, RemoteDesktopLogin, ScheduledTaskCreated, ServiceInstalled,
@@ -14,7 +15,7 @@ RULE_CLASSES: dict[str, type[Rule]] = {c.id: c for c in (
     RepeatedLoginFailures, UnusualLoginHours, UnknownUsers, PrivilegeEscalation, ServiceFailures, AccountLockouts,
     AnomalousIpActivity, AuditLogCleared, ServiceInstalled, ScheduledTaskCreated, RemoteDesktopLogin,
     ExplicitCredentialLogon, NtlmNetworkLogon, NewLocalAdministrator, SuspiciousPowerShell, UsbDevice,
-    NewCountryLogin, ImpossibleTravel)}
+    NewCountryLogin, ImpossibleTravel, *CHAIN_CLASSES)}
 
 DEFAULT_RULES: list[dict] = [
     {"id": c.id, "name": c.name, "description": c.description, "severity": c.severity.value,
@@ -35,4 +36,9 @@ def build_rule(defn: dict) -> Rule | None:
         except (RuleError, ValueError):  # a damaged definition must not stop imports: skip that rule
             return None
     cls = RULE_CLASSES.get(defn["id"])
-    return cls(severity=defn.get("severity"), params=defn.get("params")) if cls else None
+    if not cls:
+        return None
+    try:
+        return cls(severity=defn.get("severity"), params=defn.get("params"))
+    except RuleError:  # damaged chain settings must not stop detection: skip that rule
+        return None
