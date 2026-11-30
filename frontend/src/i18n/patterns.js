@@ -90,12 +90,20 @@ export const SOURCE_PATTERNS = [
   [/^Step (\d+) condition (\d+) value$/, []],
   [/^Remove step (\d+) condition (\d+)$/, []],
   [/^(\d+) days$/, []],
+  [/^(.+?)\. Sequence: (.+), within (\d+) minutes? \((\d+) events\)\.$/, []],
 ];
 
+/** "5x failed sign-ins -> a successful sign-in": each step is a phrase, optionally led by a count. */
+const story = (text, phrases) => text.split(" -> ").map((step) => {
+  const counted = step.match(/^(\d+)x (.+)$/);
+  return counted ? `${counted[1]}× ${phrases[counted[2]] ?? counted[2]}` : phrases[step] ?? step;
+}).join(" → ");
+
 const fill = (template, groups, phrases) =>
-  template.replace(/\{(T?)(\d)\}/g, (_, translated, n) => {
+  template.replace(/\{([TS]?)(\d)\}/g, (_, kind, n) => {
     const part = groups[Number(n) - 1];
-    return translated ? phrases[part] ?? part : part;
+    if (kind === "S") return story(part, phrases);
+    return kind === "T" ? phrases[part] ?? part : part;
   });
 
 /** The pattern list for createTranslator, for one language's phrases and templates. */

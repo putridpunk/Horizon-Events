@@ -721,6 +721,14 @@ export const PHRASES = {
   "when all steps happen within": "когда все шаги происходят в течение",
   "Follow the steps separately for each": "Отслеживать шаги отдельно для каждого",
   "1 day": "1 день",
+  "failed sign-ins": "неудачные входы",
+  "a successful sign-in": "успешный вход",
+  "a sign-in": "вход",
+  "a new service or scheduled task": "новая служба или запланированная задача",
+  "privileged activity": "привилегированные действия",
+  "the audit log was cleared": "журнал аудита был очищен",
+  "a remote sign-in": "удалённый вход",
+  "a suspicious PowerShell script": "подозрительный сценарий PowerShell",
 };
 
 export const TEMPLATES = [
@@ -812,4 +820,5 @@ export const TEMPLATES = [
   "Шаг {1}, условие {2}: значение",
   "Удалить условие {2} шага {1}",
   "{1} дн.",
+  "{T1}. Последовательность: {S2}, за {3} мин. ({4} событий).",
 ];

@@ -721,6 +721,14 @@ export const PHRASES = {
   "when all steps happen within": "すべてのステップが次の時間内に発生したとき:",
   "Follow the steps separately for each": "ステップを個別に追跡する単位:",
   "1 day": "1 日",
+  "failed sign-ins": "サインインの失敗",
+  "a successful sign-in": "サインインの成功",
+  "a sign-in": "サインイン",
+  "a new service or scheduled task": "新しいサービスまたはスケジュールされたタスク",
+  "privileged activity": "特権アクティビティ",
+  "the audit log was cleared": "監査ログが消去された",
+  "a remote sign-in": "リモート サインイン",
+  "a suspicious PowerShell script": "不審な PowerShell スクリプト",
 };
 
 export const TEMPLATES = [
@@ -812,4 +820,5 @@ export const TEMPLATES = [
   "ステップ {1}、条件 {2}: 値",
   "ステップ {1} の条件 {2} を削除",
   "{1} 日",
+  "{T1}。シーケンス: {S2}、{3} 分以内 ({4} 件のイベント)。",
 ];
