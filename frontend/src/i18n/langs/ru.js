@@ -737,6 +737,10 @@ export const PHRASES = {
   "Analyst": "Аналитик",
   "Evidence for": "Подтверждение для",
   "Nothing has happened in this incident yet.": "В этом инциденте пока ничего не произошло.",
+  "Detect automatically": "Определять автоматически",
+  "Detected as": "Определено как",
+  "Drop a log file to import it": "Перетащите файл журнала, чтобы импортировать его",
+  "Linux and Windows logs (including .evtx), JSON lines and application logs": "Журналы Linux и Windows (включая .evtx), строки JSON и журналы приложений",
 };
 
 export const TEMPLATES = [

@@ -737,6 +737,10 @@ export const PHRASES = {
   "Analyst": "分析人员",
   "Evidence for": "以下警报的证据：",
   "Nothing has happened in this incident yet.": "此事件中尚未发生任何事情。",
+  "Detect automatically": "自动检测",
+  "Detected as": "识别为",
+  "Drop a log file to import it": "拖放日志文件即可导入",
+  "Linux and Windows logs (including .evtx), JSON lines and application logs": "Linux 和 Windows 日志（包括 .evtx）、JSON 行和应用程序日志",
 };
 
 export const TEMPLATES = [

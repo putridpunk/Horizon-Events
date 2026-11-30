@@ -737,6 +737,10 @@ export const PHRASES = {
   "Analyst": "المحلل",
   "Evidence for": "دليل على",
   "Nothing has happened in this incident yet.": "لم يحدث شيء في هذه الحادثة بعد.",
+  "Detect automatically": "اكتشاف تلقائي",
+  "Detected as": "تم الاكتشاف كـ",
+  "Drop a log file to import it": "أفلت ملف سجل لاستيراده",
+  "Linux and Windows logs (including .evtx), JSON lines and application logs": "سجلات Linux وWindows (بما فيها .evtx) وأسطر JSON وسجلات التطبيقات",
 };
 
 export const TEMPLATES = [

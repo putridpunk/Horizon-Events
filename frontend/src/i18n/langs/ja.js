@@ -737,6 +737,10 @@ export const PHRASES = {
   "Analyst": "アナリスト",
   "Evidence for": "証拠となるアラート:",
   "Nothing has happened in this incident yet.": "このインシデントではまだ何も起きていません。",
+  "Detect automatically": "自動検出",
+  "Detected as": "検出された種類:",
+  "Drop a log file to import it": "ログ ファイルをドロップしてインポート",
+  "Linux and Windows logs (including .evtx), JSON lines and application logs": "Linux と Windows のログ (.evtx を含む)、JSON 行、アプリケーション ログ",
 };
 
 export const TEMPLATES = [

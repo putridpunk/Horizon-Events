@@ -737,6 +737,10 @@ export const PHRASES = {
   "Analyst": "Αναλυτής",
   "Evidence for": "Τεκμήριο για",
   "Nothing has happened in this incident yet.": "Δεν έχει συμβεί ακόμη τίποτα σε αυτό το περιστατικό.",
+  "Detect automatically": "Αυτόματη ανίχνευση",
+  "Detected as": "Ανιχνεύθηκε ως",
+  "Drop a log file to import it": "Αφήστε ένα αρχείο καταγραφής για να το εισαγάγετε",
+  "Linux and Windows logs (including .evtx), JSON lines and application logs": "Αρχεία καταγραφής Linux και Windows (και .evtx), γραμμές JSON και αρχεία εφαρμογών",
 };
 
 export const TEMPLATES = [
