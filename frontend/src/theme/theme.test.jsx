@@ -1,7 +1,7 @@
 import { act, fireEvent, render, renderHook, screen } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import ThemeToggle from "./ThemeToggle.jsx";
-import { getTheme, initTheme, setTheme, setThemeWithWave, subscribe, useTheme } from "./theme.js";
+import { getTheme, getWaveAlways, initTheme, setWaveAlways, setTheme, setThemeWithWave, subscribe, useTheme } from "./theme.js";
 import useChartColors from "./useChartColors.js";
 
 const root = document.documentElement;
@@ -144,6 +144,19 @@ describe("the wave", () => {
     expect(document.startViewTransition).not.toHaveBeenCalled();
     expect(getTheme()).toBe("dark");
     expect(t.animate).not.toHaveBeenCalled();
+  });
+
+  it("still shows the wave under less motion when the person asked for it in Settings", () => {
+    initTheme();
+    stubTransition();
+    vi.spyOn(window, "matchMedia").mockReturnValue({ matches: true });
+    expect(getWaveAlways()).toBe(false);
+    setWaveAlways(true);
+    expect(getWaveAlways()).toBe(true);
+    setThemeWithWave("dark", { x: 1, y: 1 });
+    expect(document.startViewTransition).toHaveBeenCalledTimes(1);
+    setWaveAlways(false);
+    expect(getWaveAlways()).toBe(false);
   });
 
   it("does nothing for the theme already shown or an invalid one", () => {
