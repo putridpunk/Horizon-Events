@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { flushSync } from "react-dom";
 
 const KEY = "horizon-theme";
 const listeners = new Set();
@@ -32,13 +33,33 @@ export function setTheme(value) {
 }
 
 const WAVE_MS = 700;
+const WAVE_KEY = "horizon-wave-always";
+
+/** Whether the wave is shown even when the system asks for less motion (Windows: animation effects turned off). */
+export function getWaveAlways() {
+  try {
+    return localStorage.getItem(WAVE_KEY) === "1";
+  } catch {
+    return false;
+  }
+}
+
+export function setWaveAlways(value) {
+  try {
+    if (value) localStorage.setItem(WAVE_KEY, "1");
+    else localStorage.removeItem(WAVE_KEY);
+  } catch {
+    /* blocked storage: the choice is lost on restart */
+  }
+}
 
 /** Change the theme with a wave: the new theme spreads in a circle from `origin` (the toggle button). Falls back to
  *  an instant change where the browser has no view transitions, or when the user asked for less motion. */
 export function setThemeWithWave(value, origin) {
   if (value !== "light" && value !== "dark") return;
   const root = document.documentElement;
-  const calm = typeof window.matchMedia === "function" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const calm = !getWaveAlways() && typeof window.matchMedia === "function"
+    && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   if (typeof document.startViewTransition !== "function" || calm || getTheme() === value) {
     setTheme(value);
     return;
@@ -47,9 +68,10 @@ export function setThemeWithWave(value, origin) {
   const y = origin?.y ?? window.innerHeight / 2;
   const radius = Math.hypot(Math.max(x, window.innerWidth - x), Math.max(y, window.innerHeight - y));
   const transition = document.startViewTransition(async () => {
-    setTheme(value);
-    // let the interface (charts included) draw itself in the new theme before the new picture is taken
-    await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+    // Draw the interface (charts included) in the new theme before the new picture is taken. The browser pauses
+    // painting while it waits for this, so animation frames never fire here: update synchronously, then wait on a timer.
+    flushSync(() => setTheme(value));
+    await new Promise((resolve) => setTimeout(resolve, 60));
   });
   transition.ready
     .then(() => {

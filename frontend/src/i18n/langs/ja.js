@@ -739,6 +739,8 @@ export const PHRASES = {
   "Nothing has happened in this incident yet.": "このインシデントではまだ何も起きていません。",
   "Detect automatically": "自動検出",
   "Detected as": "検出された種類:",
+  "Appearance": "外観",
+  "Show the wave when changing theme, even if Windows has animation effects turned off": "Windows のアニメーション効果がオフでも、テーマ切り替え時にウェーブを表示する",
   "Drop a log file to import it": "ログ ファイルをドロップしてインポート",
   "Linux and Windows logs (including .evtx), JSON lines and application logs": "Linux と Windows のログ (.evtx を含む)、JSON 行、アプリケーション ログ",
   "Sysmon log": "Sysmon ログ",

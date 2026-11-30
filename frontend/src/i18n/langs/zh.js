@@ -739,6 +739,8 @@ export const PHRASES = {
   "Nothing has happened in this incident yet.": "此事件中尚未发生任何事情。",
   "Detect automatically": "自动检测",
   "Detected as": "识别为",
+  "Appearance": "外观",
+  "Show the wave when changing theme, even if Windows has animation effects turned off": "切换主题时显示波浪效果，即使 Windows 已关闭动画效果",
   "Drop a log file to import it": "拖放日志文件即可导入",
   "Linux and Windows logs (including .evtx), JSON lines and application logs": "Linux 和 Windows 日志（包括 .evtx）、JSON 行和应用程序日志",
   "Sysmon log": "Sysmon 日志",

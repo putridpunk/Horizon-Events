@@ -739,6 +739,8 @@ export const PHRASES = {
   "Nothing has happened in this incident yet.": "Rien ne s'est encore passé dans cet incident.",
   "Detect automatically": "Détecter automatiquement",
   "Detected as": "Détecté comme",
+  "Appearance": "Apparence",
+  "Show the wave when changing theme, even if Windows has animation effects turned off": "Afficher la vague lors du changement de thème, même si Windows a désactivé les effets d'animation",
   "Drop a log file to import it": "Déposez un fichier journal pour l'importer",
   "Linux and Windows logs (including .evtx), JSON lines and application logs": "Journaux Linux et Windows (y compris .evtx), lignes JSON et journaux d'applications",
   "Sysmon log": "Journal Sysmon",

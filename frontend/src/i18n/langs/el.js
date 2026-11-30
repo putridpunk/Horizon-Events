@@ -739,6 +739,8 @@ export const PHRASES = {
   "Nothing has happened in this incident yet.": "Δεν έχει συμβεί ακόμη τίποτα σε αυτό το περιστατικό.",
   "Detect automatically": "Αυτόματη ανίχνευση",
   "Detected as": "Ανιχνεύθηκε ως",
+  "Appearance": "Εμφάνιση",
+  "Show the wave when changing theme, even if Windows has animation effects turned off": "Εμφάνιση του κύματος κατά την αλλαγή θέματος, ακόμη και αν τα εφέ κινούμενης εικόνας των Windows είναι απενεργοποιημένα",
   "Drop a log file to import it": "Αφήστε ένα αρχείο καταγραφής για να το εισαγάγετε",
   "Linux and Windows logs (including .evtx), JSON lines and application logs": "Αρχεία καταγραφής Linux και Windows (και .evtx), γραμμές JSON και αρχεία εφαρμογών",
   "Sysmon log": "Αρχείο καταγραφής Sysmon",

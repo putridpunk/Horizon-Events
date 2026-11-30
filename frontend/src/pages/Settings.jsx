@@ -1,6 +1,7 @@
 import { useAuth } from "../auth/AuthGate.jsx";
 import { PageHeader } from "../components/common.jsx";
 import LanguageCard from "../components/settings/LanguageCard.jsx";
+import AppearanceCard from "../components/settings/AppearanceCard.jsx";
 import DesktopCard from "../components/settings/DesktopCard.jsx";
 import DownloadsCard from "../components/settings/DownloadsCard.jsx";
 import DataCard from "../components/settings/DataCard.jsx";
@@ -21,6 +22,7 @@ export default function Settings() {
       <AccountCard />
       <UsersCard />
       <LanguageCard />
+      <AppearanceCard />
       <DesktopCard />
       <DownloadsCard />
       <DataCard />

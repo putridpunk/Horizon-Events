@@ -739,6 +739,8 @@ export const PHRASES = {
   "Nothing has happened in this incident yet.": "이 인시던트에서는 아직 아무 일도 없었습니다.",
   "Detect automatically": "자동 감지",
   "Detected as": "감지된 유형:",
+  "Appearance": "모양",
+  "Show the wave when changing theme, even if Windows has animation effects turned off": "Windows 애니메이션 효과가 꺼져 있어도 테마를 바꿀 때 물결 효과 표시",
   "Drop a log file to import it": "로그 파일을 놓아서 가져오기",
   "Linux and Windows logs (including .evtx), JSON lines and application logs": "Linux 및 Windows 로그(.evtx 포함), JSON 줄, 응용 프로그램 로그",
   "Sysmon log": "Sysmon 로그",
