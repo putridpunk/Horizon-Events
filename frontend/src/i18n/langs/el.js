@@ -721,6 +721,14 @@ export const PHRASES = {
   "when all steps happen within": "όταν όλα τα βήματα συμβούν μέσα σε",
   "Follow the steps separately for each": "Παρακολούθηση βημάτων ξεχωριστά για κάθε",
   "1 day": "1 ημέρα",
+  "failed sign-ins": "αποτυχημένες συνδέσεις",
+  "a successful sign-in": "μια επιτυχημένη σύνδεση",
+  "a sign-in": "μια σύνδεση",
+  "a new service or scheduled task": "μια νέα υπηρεσία ή προγραμματισμένη εργασία",
+  "privileged activity": "προνομιούχα δραστηριότητα",
+  "the audit log was cleared": "το αρχείο ελέγχου εκκαθαρίστηκε",
+  "a remote sign-in": "μια απομακρυσμένη σύνδεση",
+  "a suspicious PowerShell script": "ένα ύποπτο σενάριο PowerShell",
 };
 
 export const TEMPLATES = [
@@ -812,4 +820,5 @@ export const TEMPLATES = [
   "Βήμα {1}, συνθήκη {2}: τιμή",
   "Αφαίρεση της συνθήκης {2} του βήματος {1}",
   "{1} ημέρες",
+  "{T1}. Ακολουθία: {S2}, μέσα σε {3} λεπτό/ά ({4} συμβάντα).",
 ];

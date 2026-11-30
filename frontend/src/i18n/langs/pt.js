@@ -721,6 +721,14 @@ export const PHRASES = {
   "when all steps happen within": "quando todos os passos acontecem em",
   "Follow the steps separately for each": "Seguir os passos separadamente para cada",
   "1 day": "1 dia",
+  "failed sign-ins": "inícios de sessão falhados",
+  "a successful sign-in": "um início de sessão bem-sucedido",
+  "a sign-in": "um início de sessão",
+  "a new service or scheduled task": "um serviço novo ou tarefa agendada",
+  "privileged activity": "atividade privilegiada",
+  "the audit log was cleared": "o registo de auditoria foi limpo",
+  "a remote sign-in": "um início de sessão remoto",
+  "a suspicious PowerShell script": "um script PowerShell suspeito",
 };
 
 export const TEMPLATES = [
@@ -812,4 +820,5 @@ export const TEMPLATES = [
   "Passo {1}, condição {2}: valor",
   "Remover a condição {2} do passo {1}",
   "{1} dias",
+  "{T1}. Sequência: {S2}, em {3} minuto(s) ({4} eventos).",
 ];

@@ -9,7 +9,7 @@ import { SOURCE_PATTERNS } from "./patterns.js";
 import { createTranslator } from "./translate.js";
 
 const OTHER = LANGUAGE_CODES.filter((code) => code !== "en");
-const placeholders = (text) => (text.match(/\{T?\d\}/g) ?? []).sort();
+const placeholders = (text) => (text.match(/\{[TS]?\d\}/g) ?? []).sort();
 
 describe("createTranslator", () => {
   const tr = createTranslator({ Alerts: "Alertas", "Cancel": "Cancelar" }, [[/^(\d+) min ago$/, (n) => `há ${n} min`]]);
@@ -103,6 +103,18 @@ describe("every language", () => {
     expect(tr("3 h ago")).toBe("há 3 h");
     expect(tr("just now")).toBe("agora mesmo");
     expect(tr("1 threat found")).toBe("1 ameaça encontrada");
+  });
+
+  it("translates the sequence an attack chain alert tells, step by step", async () => {
+    const tr = await loadTranslator("pt");
+    const text = "Many failed sign-ins from one address were followed by a successful one from the same address: "
+      + "the password was probably guessed. Sequence: 5x failed sign-ins -> a successful sign-in, within 3 minutes (6 events).";
+    const out = tr(text);
+    expect(out).toContain("Sequência: 5× inícios de sessão falhados → um início de sessão bem-sucedido, em 3 minuto(s) (6 eventos).");
+    expect(out.startsWith("Muitos inícios de sessão falhados")).toBe(true);
+    // a rule of your own keeps its own wording for what it does not know
+    expect(tr("Watch the vault. Sequence: 2x door opened -> alarm, within 1 minute (3 events)."))
+      .toBe("Watch the vault. Sequência: 2× door opened → alarm, em 1 minuto(s) (3 eventos).");
   });
 
   it("returns nothing for English or an unknown language", async () => {

@@ -721,6 +721,14 @@ export const PHRASES = {
   "when all steps happen within": "모든 단계가 다음 시간 안에 발생할 때",
   "Follow the steps separately for each": "다음 단위로 단계를 따로 추적",
   "1 day": "1일",
+  "failed sign-ins": "로그인 실패",
+  "a successful sign-in": "로그인 성공",
+  "a sign-in": "로그인",
+  "a new service or scheduled task": "새 서비스 또는 예약된 작업",
+  "privileged activity": "권한 있는 활동",
+  "the audit log was cleared": "감사 로그가 삭제됨",
+  "a remote sign-in": "원격 로그인",
+  "a suspicious PowerShell script": "의심스러운 PowerShell 스크립트",
 };
 
 export const TEMPLATES = [
@@ -812,4 +820,5 @@ export const TEMPLATES = [
   "{1}단계, 조건 {2}: 값",
   "{1}단계의 조건 {2} 제거",
   "{1}일",
+  "{T1}. 순서: {S2}, {3}분 이내({4}개 이벤트).",
 ];

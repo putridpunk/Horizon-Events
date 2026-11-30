@@ -721,6 +721,14 @@ export const PHRASES = {
   "when all steps happen within": "عندما تحدث كل الخطوات خلال",
   "Follow the steps separately for each": "تتبّع الخطوات بشكل منفصل لكل",
   "1 day": "يوم واحد",
+  "failed sign-ins": "محاولات تسجيل دخول فاشلة",
+  "a successful sign-in": "تسجيل دخول ناجح",
+  "a sign-in": "تسجيل دخول",
+  "a new service or scheduled task": "خدمة جديدة أو مهمة مجدولة",
+  "privileged activity": "نشاط ذو امتيازات",
+  "the audit log was cleared": "تم مسح سجل التدقيق",
+  "a remote sign-in": "تسجيل دخول عن بُعد",
+  "a suspicious PowerShell script": "نص PowerShell مشبوه",
 };
 
 export const TEMPLATES = [
@@ -812,4 +820,5 @@ export const TEMPLATES = [
   "الخطوة {1}، الشرط {2}: القيمة",
   "إزالة الشرط {2} من الخطوة {1}",
   "{1} أيام",
+  "{T1}. التسلسل: {S2}، خلال {3} دقيقة ({4} أحداث).",
 ];

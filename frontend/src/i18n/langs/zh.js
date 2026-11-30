@@ -721,6 +721,14 @@ export const PHRASES = {
   "when all steps happen within": "当所有步骤在以下时间内发生",
   "Follow the steps separately for each": "对每个单独跟踪步骤",
   "1 day": "1 天",
+  "failed sign-ins": "登录失败",
+  "a successful sign-in": "一次成功登录",
+  "a sign-in": "一次登录",
+  "a new service or scheduled task": "新服务或计划任务",
+  "privileged activity": "特权活动",
+  "the audit log was cleared": "审核日志被清除",
+  "a remote sign-in": "一次远程登录",
+  "a suspicious PowerShell script": "一个可疑的 PowerShell 脚本",
 };
 
 export const TEMPLATES = [
@@ -812,4 +820,5 @@ export const TEMPLATES = [
   "步骤 {1}，条件 {2}：值",
   "移除步骤 {1} 的条件 {2}",
   "{1} 天",
+  "{T1}。序列：{S2}，在 {3} 分钟内（{4} 个事件）。",
 ];
