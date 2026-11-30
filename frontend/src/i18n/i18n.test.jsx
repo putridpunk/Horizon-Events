@@ -96,6 +96,15 @@ describe("every language", () => {
     expect(tr("· a note the analyst typed")).toBe("· a note the analyst typed");
   });
 
+  it("translates the rule name inside an incident's history lines", async () => {
+    const tr = await loadTranslator("pt");
+    expect(tr("ALT-000001 Repeated login failures (automatic)")).toBe("ALT-000001 Falhas de início de sessão repetidas (automático)");
+    expect(tr("· ALT-000002 Unusual login hours (manual)")).toBe("· ALT-000002 Inícios de sessão fora de horas (manual)");
+    expect(tr("ALT-000009 My own rule (automatic)")).toBe("ALT-000009 My own rule (automático)");
+    expect(tr("alert added")).toBe("alert added");
+    expect(tr("Alert added")).toBe("Alerta adicionado");
+  });
+
   it("covers the navigation, severities and relative times in Portuguese", async () => {
     const tr = await loadTranslator("pt");
     expect(tr("Alerts")).toBe("Alertas");

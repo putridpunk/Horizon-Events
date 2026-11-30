@@ -2,6 +2,7 @@ import usePolling from "../services/usePolling.js";
 import { getIncidentTimeline } from "../services/api.js";
 import { fmtTime } from "../services/constants.js";
 import { parseTimestamp } from "../lib/time.js";
+import { actionLabel } from "../lib/incidentHistory.js";
 import { ErrorBanner, SeverityBadge } from "./common.jsx";
 
 const day = (iso) => parseTimestamp(iso)?.toLocaleDateString(undefined, { day: "numeric", month: "long", year: "numeric" }) ?? "-";
@@ -21,7 +22,7 @@ function Entry({ e }) {
     return (
       <li className="tl-history">
         <div><strong>Analyst</strong></div>
-        <div>{e.to_status && e.from_status ? `${e.from_status} → ${e.to_status}` : e.action.replace(/_/g, " ")}</div>
+        <div>{e.to_status && e.from_status ? `${e.from_status} → ${e.to_status}` : actionLabel(e.action)}</div>
         {e.detail && <div className="muted">{e.detail}</div>}
       </li>
     );

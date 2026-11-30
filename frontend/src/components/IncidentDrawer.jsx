@@ -2,6 +2,7 @@ import { useState } from "react";
 import usePolling from "../services/usePolling.js";
 import { addIncidentNote, getIncident, mergeIncident, removeIncidentAlert, updateIncident } from "../services/api.js";
 import { fmtTime } from "../services/constants.js";
+import { actionLabel } from "../lib/incidentHistory.js";
 import { ErrorBanner, SeverityBadge, StatusBadge } from "./common.jsx";
 import IntelBadge from "./IntelBadge.jsx";
 import IncidentTimeline from "./IncidentTimeline.jsx";
@@ -12,11 +13,6 @@ const NEXT = {
   OPEN: [["INVESTIGATING", "Start investigation"], ["RESOLVED", "Resolve"]],
   INVESTIGATING: [["RESOLVED", "Resolve"], ["OPEN", "Reopen"]],
   RESOLVED: [["OPEN", "Reopen"]],
-};
-
-const ACTION_LABELS = {
-  created: "Opened", alert_added: "Alert added", alert_removed: "Alert removed", status_changed: "Status changed",
-  note: "Note", merged: "Merged", title_changed: "Renamed",
 };
 
 export default function IncidentDrawer({ incidentId, others, onClose, onChanged }) {
@@ -127,10 +123,10 @@ export default function IncidentDrawer({ incidentId, others, onClose, onChanged 
               {inc.history.map((h, i) => (
                 <li key={i}>
                   <div>
-                    {ACTION_LABELS[h.action] || h.action}
-                    {h.from_status ? `: ${h.from_status} → ${h.to_status}` : ""}
+                    {actionLabel(h.action)}
+                    {h.from_status && <>: <span>{`${h.from_status} → ${h.to_status}`}</span></>}
                   </div>
-                  <div className="muted">{fmtTime(h.at)}{h.detail ? ` · ${h.detail}` : ""}</div>
+                  <div className="muted">{fmtTime(h.at)}{h.detail && <> · <span>{h.detail}</span></>}</div>
                 </li>
               ))}
             </ul>
