@@ -720,6 +720,7 @@ export const PHRASES = {
   "Add a step": "Προσθήκη βήματος",
   "when all steps happen within": "όταν όλα τα βήματα συμβούν μέσα σε",
   "Follow the steps separately for each": "Παρακολούθηση βημάτων ξεχωριστά για κάθε",
+  "1 day": "1 ημέρα",
 };
 
 export const TEMPLATES = [
@@ -810,4 +811,5 @@ export const TEMPLATES = [
   "Βήμα {1}, συνθήκη {2}: έλεγχος",
   "Βήμα {1}, συνθήκη {2}: τιμή",
   "Αφαίρεση της συνθήκης {2} του βήματος {1}",
+  "{1} ημέρες",
 ];

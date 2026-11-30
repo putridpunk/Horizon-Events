@@ -720,6 +720,7 @@ export const PHRASES = {
   "Add a step": "添加步骤",
   "when all steps happen within": "当所有步骤在以下时间内发生",
   "Follow the steps separately for each": "对每个单独跟踪步骤",
+  "1 day": "1 天",
 };
 
 export const TEMPLATES = [
@@ -810,4 +811,5 @@ export const TEMPLATES = [
   "步骤 {1}，条件 {2}：测试",
   "步骤 {1}，条件 {2}：值",
   "移除步骤 {1} 的条件 {2}",
+  "{1} 天",
 ];

@@ -720,6 +720,7 @@ export const PHRASES = {
   "Add a step": "Adicionar um passo",
   "when all steps happen within": "quando todos os passos acontecem em",
   "Follow the steps separately for each": "Seguir os passos separadamente para cada",
+  "1 day": "1 dia",
 };
 
 export const TEMPLATES = [
@@ -810,4 +811,5 @@ export const TEMPLATES = [
   "Passo {1}, condição {2}: teste",
   "Passo {1}, condição {2}: valor",
   "Remover a condição {2} do passo {1}",
+  "{1} dias",
 ];

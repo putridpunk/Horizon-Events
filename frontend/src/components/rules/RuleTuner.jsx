@@ -59,7 +59,7 @@ export default function RuleTuner({ rule, onSaved, onClose }) {
       <div className="toolbar">
         <label>Look back
           <select value={days} onChange={(e) => setDays(Number(e.target.value))}>
-            {DAYS.map((d) => <option key={d} value={d}>{d} {d === 1 ? "day" : "days"}</option>)}
+            {DAYS.map((d) => <option key={d} value={d}>{`${d} ${d === 1 ? "day" : "days"}`}</option>)}
           </select>
         </label>
         <button disabled={busy} onClick={test}>Test these settings</button>

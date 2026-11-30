@@ -720,6 +720,7 @@ export const PHRASES = {
   "Add a step": "단계 추가",
   "when all steps happen within": "모든 단계가 다음 시간 안에 발생할 때",
   "Follow the steps separately for each": "다음 단위로 단계를 따로 추적",
+  "1 day": "1일",
 };
 
 export const TEMPLATES = [
@@ -810,4 +811,5 @@ export const TEMPLATES = [
   "{1}단계, 조건 {2}: 테스트",
   "{1}단계, 조건 {2}: 값",
   "{1}단계의 조건 {2} 제거",
+  "{1}일",
 ];

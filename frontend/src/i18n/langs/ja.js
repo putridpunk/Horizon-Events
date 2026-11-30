@@ -720,6 +720,7 @@ export const PHRASES = {
   "Add a step": "ステップを追加",
   "when all steps happen within": "すべてのステップが次の時間内に発生したとき:",
   "Follow the steps separately for each": "ステップを個別に追跡する単位:",
+  "1 day": "1 日",
 };
 
 export const TEMPLATES = [
@@ -810,4 +811,5 @@ export const TEMPLATES = [
   "ステップ {1}、条件 {2}: テスト",
   "ステップ {1}、条件 {2}: 値",
   "ステップ {1} の条件 {2} を削除",
+  "{1} 日",
 ];
